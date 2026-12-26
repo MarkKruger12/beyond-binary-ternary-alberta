@@ -1,5 +1,7 @@
 # Beyond Binary: Ternary Compute for Alberta
 
+[中文版](README.zh-CN.md)
+
 A briefing for Alberta's [Budget 2027 consultation](https://www.alberta.ca/budget-2027-consultation)
 on whether balanced-ternary computing (-1, 0, +1) is worth testing against binary for data-centre
 energy use. Nothing here was built or measured.
