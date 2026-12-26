@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it."
+title: "Beyond Binary: Ternary Compute for Alberta"
+authors:
+  - family-names: Kruger
+    given-names: Mark David Louise
+    affiliation: XTP Technologies
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/MarkKruger12/beyond-binary-ternary-alberta"

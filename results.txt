@@ -1,0 +1,64 @@
+
+== 1. Digits needed for the same number of values ==
+   8 bits ->   6 trits   25.0% fewer digits
+  16 bits ->  11 trits   31.2% fewer digits
+  32 bits ->  21 trits   34.4% fewer digits
+  64 bits ->  41 trits   35.9% fewer digits
+ 128 bits ->  81 trits   36.7% fewer digits
+limit for long words: 36.9% fewer
+
+== 2. Trits carried on binary hardware ==
+2 bits per trit:        26.2% more bits than the information needs
+5 trits in one byte:    0.95% more   (3^5 = 243 <= 256)
+
+== 3. Radix economy (cost per digit assumed proportional to its states) ==
+radix 2: r/ln r = 2.885
+radix 3: r/ln r = 2.731
+radix 4: r/ln r = 2.885
+ternary saves 5.4% under that assumption
+general rule: a ternary element must cost less than 1.585 x a binary one
+
+== 4. Ideal wire: random data, equal wire capacitance, no standing current ==
+per symbol: binary 0.2500 CV^2, ternary 0.1667 CV^2
+same supply voltage:  ternary uses 0.42 x binary energy per bit, HALF the noise margin
+same noise margin:    ternary needs 2 x the voltage, 1.68 x binary energy per bit
+
+== 5. Chance one symbol is read wrong (Gaussian noise, same voltage swing) ==
+swing/noise      binary      ternary
+       8      3.2e-05     3.0e-02
+      10      2.9e-07     8.3e-03
+      12      9.9e-10     1.8e-03
+      14      1.3e-12     3.1e-04
+      16      6.2e-16     4.2e-05
+symbols needed per bit sent: ternary 63% of binary
+
+== 6. Arithmetic ==
+negate = swap +1 and -1, all 6561 values of 8 trits: True
+cutting off low trits = round to nearest, every value and cut: True
+one-digit product stays one digit: True
+mean longest carry look-back per addition (equal range)
+  16 bits: 4.34 positions     11 trits: 3.41 positions
+  32 bits: 5.33 positions     21 trits: 4.03 positions
+  64 bits: 6.33 positions     41 trits: 4.66 positions
+
+== 7. Multiplying two words of equal range ==
+ 8 x  8 bits:   64 one-bit products,   16.0 nonzero on average
+ 6 x  6 trits:   36 one-trit products,   16.0 nonzero on average
+16 x 16 bits:  256 one-bit products,   64.0 nonzero on average
+11 x 11 trits:  121 one-trit products,   53.8 nonzero on average
+32 x 32 bits: 1024 one-bit products,  256.0 nonzero on average
+21 x 21 trits:  441 one-trit products,  196.0 nonzero on average
+(binary multipliers normally use Booth recoding, which about halves the rows)
+
+== 8. Logic functions available ==
+1 input(s): binary      4, ternary     27
+2 input(s): binary     16, ternary  19683
+
+== 9. Huawei approximate multiplier (digits 0,1,2; 2 x 2 gives 2, not 4) ==
+2-trit block, all 81 inputs: 21 wrong
+  total error / total of exact products: -9.7%
+  mean of each input's own error (nonzero products): -8.8%
+  mean of each input's own error over all 81 (zeros count as 0): -7.0%   (Fig. 15a prints -7%)
+patent's example 379 x 537, top product exact (Fig. 11b block): 203037 vs exact 203523, -0.24%
+patent's example 379 x 537, all four approximate          : 189753 vs exact 203523, -6.77%
+Fig. 17 prints 189753
