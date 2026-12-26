@@ -6,6 +6,8 @@ energy use. Nothing here was built or measured.
 
 **[Read the briefing (PDF, 3 pages)](beyond-binary-ternary-compute-for-alberta.pdf)**
 
+DOI: [10.5281/zenodo.25666486](https://doi.org/10.5281/zenodo.25666486)
+
 ## Short version
 
 | Question | Answer |
